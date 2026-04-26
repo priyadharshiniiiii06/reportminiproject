@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Educational Quiz Game</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            text-align: center;
+            color: white;
+        }
+
+        .container {
+            width: 500px;
+            margin: 80px auto;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 15px black;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        #question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: black;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #ddd;
+        }
+
+        #score {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        #nextBtn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            background: yellow;
+            color: black;
+            cursor: pointer;
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📚 Educational Quiz Game</h2>
+
+    <div id="question">Question here</div>
+
+    <button class="btn" onclick="checkAnswer(0)" id="opt0"></button>
+    <button class="btn" onclick="checkAnswer(1)" id="opt1"></button>
+    <button class="btn" onclick="checkAnswer(2)" id="opt2"></button>
+    <button class="btn" onclick="checkAnswer(3)" id="opt3"></button>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+
+    <div id="score">Score: 0</div>
+</div>
+
+<script>
+let questions = [
+    {
+        q: "What is 5 + 3?",
+        options: ["5", "8", "10", "6"],
+        answer: 1
+    },
+    {
+        q: "What is H2O?",
+        options: ["Oxygen", "Water", "Hydrogen", "Salt"],
+        answer: 1
+    },
+    {
+        q: "Which is a programming language?",
+        options: ["HTML", "CSS", "JavaScript", "All"],
+        answer: 3
+    }
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("opt" + i).innerText = q.options[i];
+        document.getElementById("opt" + i).disabled = false;
+    }
+
+    document.getElementById("nextBtn").style.display = "none";
+}
+
+function checkAnswer(index) {
+    let q = questions[current];
+
+    if (index === q.answer) {
+        score++;
+        alert("✅ Correct!");
+    } else {
+        alert("❌ Wrong!");
+    }
+
+    document.getElementById("score").innerText = "Score: " + score;
+
+    for (let i = 0; i < 4; i++) {
+        document.getElementById("opt" + i).disabled = true;
+    }
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current < questions.length) {
+        loadQuestion();
+    } else {
+        alert("🎉 Quiz Finished! Your Score: " + score);
+        location.reload();
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
